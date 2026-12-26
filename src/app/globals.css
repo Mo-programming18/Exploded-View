@@ -1,0 +1,59 @@
+@import 'tailwindcss';
+
+:root {
+  --paper-first: #d9dddc;
+  --paper-second: #a9c6d6;
+  --dark: #0b0d0f;
+  --background: var(--paper-first);
+  --foreground: #14181b;
+  --muted: #3a4349;
+  --ring: #14181b;
+  --signal: #b8410c;
+}
+
+@theme inline {
+  --color-background: var(--background);
+  --color-foreground: var(--foreground);
+  --color-muted: var(--muted);
+  --color-ring: var(--ring);
+  --color-signal: var(--signal);
+  --font-sans: var(--font-archivo), system-ui, sans-serif;
+}
+
+@layer base {
+  html { background: var(--paper-first); color: var(--foreground); -webkit-text-size-adjust: 100%; }
+  body { font-family: var(--font-sans); font-size: 1.0625rem; line-height: 1.55; overflow-x: clip; }
+  h1, h2, h3 { text-wrap: balance; }
+  p { text-wrap: pretty; }
+  ::selection { background: #14181b; color: #d9dddc; }
+  :focus-visible { outline: 2px solid var(--ring); outline-offset: 3px; }
+}
+
+/* The page's one typographic idea: headings are set narrow and open up in
+   width by --open (0 to 1), the way the products do. */
+@utility display {
+  font-variation-settings: 'wdth' calc(74 + 51 * var(--open, 0));
+  font-weight: 640;
+  line-height: 0.96;
+  letter-spacing: -0.022em;
+}
+
+@utility gutter { padding-inline: clamp(1.25rem, 4.5vw, 4.5rem); }
+
+/* Text on the dark stretch, where the studio lights are off. */
+.lights-out { --foreground: #eef1f1; --muted: #b3bcc0; --background: #0b0d0f; --ring: #eef1f1; }
+
+/* Scripted reveals start visible for anyone without scroll timelines. */
+@media (prefers-reduced-motion: no-preference) {
+  @supports (animation-timeline: view()) {
+    .arrive { animation: arrive linear both; animation-timeline: view(); animation-range: cover 0% cover 100%; }
+    @keyframes arrive {
+      0% { opacity: 0; transform: translateY(2.5rem); filter: blur(6px); }
+      24%, 78% { opacity: 1; transform: none; filter: none; }
+      93%, 100% { opacity: 0; }
+    }
+  }
+}
+@media (prefers-reduced-motion: reduce) {
+  *, *::before, *::after { animation-duration: 0.01ms !important; transition-duration: 0.01ms !important; }
+}
