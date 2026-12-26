@@ -5,7 +5,7 @@ A scroll-driven 3D site: a mirrorless camera and an orange phone open up, part b
 ## Run it
 
     npm install
-    npm run dev        # http://localhost:3100
+    npm run dev        
     npm run build
     npm run typecheck
 
