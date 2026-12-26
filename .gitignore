@@ -1,0 +1,9 @@
+node_modules
+.next
+out
+*.tsbuildinfo
+.env*
+
+# Written by Next.js on every run
+next-env.d.ts
+AGENTS.md
